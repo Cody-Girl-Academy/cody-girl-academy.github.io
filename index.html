@@ -80,6 +80,12 @@ h2.section-title{font-size:clamp(28px,3.5vw,38px);line-height:1.15;margin:8px 0 
 .photo-slot{min-height:190px;border:1.5px dashed #cbbddd;border-radius:15px;background:linear-gradient(145deg,#faf7fd,#fff7fa);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--muted)}
 .photo-slot strong{display:block;color:var(--accent);margin-bottom:5px}
 .photo-slot span{font-size:13px}
+.photo-card{border:1px solid var(--line);border-radius:15px;background:#fff;overflow:hidden;margin:0;transition:.2s}
+.photo-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(63,37,93,.12)}
+.photo-card a{display:block}
+.photo-card img{display:block;width:100%;height:230px;object-fit:cover;object-position:top center;background:var(--lav)}
+.photo-card figcaption{padding:12px 14px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+.photo-card figcaption b{display:block;color:var(--accent);margin-bottom:2px}
 .service{background:var(--accent);color:#fff;border-radius:20px;padding:38px;display:flex;align-items:center;justify-content:space-between;gap:25px}
 .service p{color:#e6dff1;max-width:62ch}
 .service .btn{background:#fff;color:var(--accent);border-color:#fff;white-space:nowrap}
@@ -99,7 +105,7 @@ footer{padding:30px 0;color:var(--muted);font-size:13px}
    <span><strong>Cody Girl Academy</strong><small>Learn by building</small></span>
   </a>
   <nav aria-label="Main navigation">
-   <a href="#bootcamps">Bootcamps</a><a href="#courses">Courses</a><a href="#feedback">Feedback</a><a href="#gallery">Gallery</a><a href="#ask">Ask a service</a>
+   <a href="#bootcamps">Previous bootcamps</a><a href="#python-bootcamp">Python Bootcamp</a><a href="#courses">Python Course</a><a href="#feedback">Feedback</a><a href="#gallery">Gallery</a><a href="#ask">Ask a service</a>
   </nav>
  </div>
 </header>
@@ -110,7 +116,7 @@ footer{padding:30px 0;color:var(--muted);font-size:13px}
     <span class="eyebrow">Practical learning · Real projects</span>
     <h1>Build skills.<br><span>Create what’s next.</span></h1>
     <p class="lead">Welcome to Cody Girl Academy. Explore our learning experiences, discover what students build, and take your next step in tech with practical, guided learning.</p>
-    <div class="actions"><a class="btn" href="#courses">Explore our courses</a><a class="btn light" href="#bootcamps">Watch previous work</a></div>
+    <div class="actions"><a class="btn" href="#python-bootcamp">Join the free Python bootcamp</a><a class="btn light" href="#courses">Explore our courses</a></div>
     <p class="hero-note">Beginner-friendly learning with a focus on practice, projects and progress.</p>
     <div class="stats">
      <div class="stat"><b>25</b><span>Python course sessions</span></div>
@@ -140,7 +146,36 @@ footer{padding:30px 0;color:var(--muted);font-size:13px}
   </div>
  </section>
 
- <section class="alt" id="courses">
+ <section class="alt" id="python-bootcamp">
+  <div class="wrap">
+   <div class="section-head"><span class="kicker">Free starter bootcamp</span><h2 class="section-title">Python Bootcamp</h2><p class="sub">A free, one-week starter bootcamp and the best first step into Python from Zero. Try our teaching style, build a real project and see if the full course is for you.</p></div>
+   <div class="grid2">
+    <div class="panel"><span class="pill">Bootcamp at a glance</span><h3>What you get</h3>
+     <ul class="detail-list">
+      <li><strong>Format:</strong> 5 live sessions within one week.</li>
+      <li><strong>Content:</strong> the first two weeks of Python from Zero and its first project.</li>
+      <li><strong>Cost:</strong> completely free.</li>
+      <li><strong>Experience:</strong> no previous programming experience needed.</li>
+      <li><strong>Final project:</strong> a café order kiosk for Benta Café, a fictional training client, built step by step in class.</li>
+     </ul>
+    </div>
+    <div class="panel"><span class="pill">Is it for you?</span><h3>Why join</h3>
+     <ul class="detail-list">
+      <li>You are completely new to Python and want a gentle, guided start.</li>
+      <li>You want to experience the academy's teaching style before committing to the full course.</li>
+      <li>You learn best by building something real, not just watching videos.</li>
+      <li>Finishing the bootcamp gives you a head start when Python from Zero begins.</li>
+     </ul>
+    </div>
+   </div>
+   <div class="bootcamp" style="margin-top:20px">
+    <div><span class="pill">Registration open</span><h3>Register for the Python Bootcamp</h3><p>Fill in the registration form and the academy team will share the schedule and session links with you.</p></div>
+    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf1hrGsF9F_oreqRhDsvLAUxODf8QjYSmk3LcYpWHv0kmxlxQ/viewform?usp=header" target="_blank" rel="noopener noreferrer">Register now ↗</a>
+   </div>
+  </div>
+ </section>
+
+ <section id="courses">
   <div class="wrap">
    <div class="section-head"><span class="kicker">Academy courses</span><h2 class="section-title">Python from Zero</h2><p class="sub">A structured, hands-on course designed for complete beginners, taking you from Python foundations to a tested and deployed web app.</p></div>
    <div class="grid2">
@@ -199,28 +234,33 @@ footer{padding:30px 0;color:var(--muted);font-size:13px}
     </ul>
     <p style="font-size:12px;color:var(--muted);margin-top:12px">The example clients used in the course projects are fictional training simulations.</p>
    </div>
-   <div class="actions"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdVCSmiLPfroOFAlY9HyYcCnb81q0iiD_Mrs_9VBZZDw2JAqA/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">Ask about Python from Zero</a><a class="btn light" href="#ask">Ask a question</a></div>
+   <div class="actions"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSd7CiNW--Gd-7f9vjSsCI7hgQMpIWd8yoW3heh2DonJ0hvd7g/viewform?usp=header" target="_blank" rel="noopener noreferrer">Register for Python from Zero ↗</a><a class="btn light" href="#ask">Ask a question</a></div>
   </div>
  </section>
 
- <section id="feedback">
+ <section class="alt" id="feedback">
   <div class="wrap">
-   <div class="section-head"><span class="kicker">Academy feedback</span><h2 class="section-title">Student voices</h2><p class="sub">We’ll feature student feedback here. Photos and testimonials can be added once you upload the materials and confirm they are approved for public display.</p></div>
+   <div class="section-head"><span class="kicker">Academy feedback</span><h2 class="section-title">Student voices</h2><p class="sub">Real feedback from our students: their words and their ratings, straight from the course feedback forms. Click any card to view it full size.</p></div>
    <div class="photo-grid">
-    <div class="photo-slot"><div><strong>Student feedback 01</strong><span>Photo / testimonial to be added</span></div></div>
-    <div class="photo-slot"><div><strong>Student feedback 02</strong><span>Photo / testimonial to be added</span></div></div>
-    <div class="photo-slot"><div><strong>Student feedback 03</strong><span>Photo / testimonial to be added</span></div></div>
+    <figure class="photo-card"><a href="images/f1.jpg" target="_blank" rel="noopener noreferrer"><img src="images/f1.jpg" alt="Student feedback 1" loading="lazy"></a><figcaption><b>Student feedback 01</b>Course feedback form response</figcaption></figure>
+    <figure class="photo-card"><a href="images/f2.jpg" target="_blank" rel="noopener noreferrer"><img src="images/f2.jpg" alt="Student feedback 2" loading="lazy"></a><figcaption><b>Student feedback 02</b>Course feedback form response</figcaption></figure>
+    <figure class="photo-card"><a href="images/f3.jpg" target="_blank" rel="noopener noreferrer"><img src="images/f3.jpg" alt="Student feedback 3" loading="lazy"></a><figcaption><b>Student feedback 03</b>Course feedback form response</figcaption></figure>
+    <figure class="photo-card"><a href="images/f4.jpg" target="_blank" rel="noopener noreferrer"><img src="images/f4.jpg" alt="Student feedback 4" loading="lazy"></a><figcaption><b>Student feedback 04</b>Course feedback form response</figcaption></figure>
+    <figure class="photo-card"><a href="images/f5.jpg" target="_blank" rel="noopener noreferrer"><img src="images/f5.jpg" alt="Student feedback 5" loading="lazy"></a><figcaption><b>Student feedback 05</b>Course ratings from the feedback form</figcaption></figure>
+    <figure class="photo-card"><a href="images/f6.jpg" target="_blank" rel="noopener noreferrer"><img src="images/f6.jpg" alt="Student feedback 6" loading="lazy"></a><figcaption><b>Student feedback 06</b>Course feedback form response</figcaption></figure>
    </div>
   </div>
  </section>
 
- <section class="alt" id="gallery">
+ <section id="gallery">
   <div class="wrap">
-   <div class="section-head"><span class="kicker">Academy gallery</span><h2 class="section-title">Made by our students</h2><p class="sub">A gallery for student projects, practice work and learning milestones. We’ll add your uploaded photos here.</p></div>
+   <div class="section-head"><span class="kicker">Academy gallery</span><h2 class="section-title">Made by our students</h2><p class="sub">Dashboards and projects our students built during the academy's bootcamps and courses. Click any card to view it full size.</p></div>
    <div class="photo-grid">
-    <div class="photo-slot"><div><strong>Student work 01</strong><span>Project image to be added</span></div></div>
-    <div class="photo-slot"><div><strong>Student work 02</strong><span>Project image to be added</span></div></div>
-    <div class="photo-slot"><div><strong>Student work 03</strong><span>Project image to be added</span></div></div>
+    <figure class="photo-card"><a href="images/p1.jpg" target="_blank" rel="noopener noreferrer"><img src="images/p1.jpg" alt="Student project 1" loading="lazy"></a><figcaption><b>Student project 01</b>Data analysis dashboard</figcaption></figure>
+    <figure class="photo-card"><a href="images/p2.jpg" target="_blank" rel="noopener noreferrer"><img src="images/p2.jpg" alt="Student project 2" loading="lazy"></a><figcaption><b>Student project 02</b>Data analysis dashboard</figcaption></figure>
+    <figure class="photo-card"><a href="images/p3.jpg" target="_blank" rel="noopener noreferrer"><img src="images/p3.jpg" alt="Student project 3" loading="lazy"></a><figcaption><b>Student project 03</b>Data analysis dashboard</figcaption></figure>
+    <figure class="photo-card"><a href="images/p4.jpg" target="_blank" rel="noopener noreferrer"><img src="images/p4.jpg" alt="Student project 4" loading="lazy"></a><figcaption><b>Student project 04</b>Data analysis dashboard</figcaption></figure>
+    <figure class="photo-card"><a href="images/p5.jpg" target="_blank" rel="noopener noreferrer"><img src="images/p5.jpg" alt="Student project 5" loading="lazy"></a><figcaption><b>Student project 05</b>Data analysis dashboard</figcaption></figure>
    </div>
   </div>
  </section>
