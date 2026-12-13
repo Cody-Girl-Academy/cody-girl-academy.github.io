@@ -1,0 +1,1 @@
+CODY GIRL ACADEMY WEBSITE\n\nUpload index.html and the complete assets folder to the root of your GitHub Pages repository.\nKeep the folder structure exactly as provided:\n- assets/cody.webp\n- assets/feedbacks/f1.jpg through f6.jpg\n- assets/gallery/p1.jpg through p5.jpg\n\nDo not upload only index.html: the image folders are required.\n
