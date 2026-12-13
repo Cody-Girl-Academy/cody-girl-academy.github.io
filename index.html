@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Cody Girl Academy — practical bootcamps, beginner-friendly courses, student stories and learning projects.">
 <meta name="theme-color" content="#4a2c7a">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <title>Cody Girl Academy | Learn by Building</title>
 <style>
 :root{--ink:#2d1b4e;--accent:#4a2c7a;--pink:#f28ba8;--pink2:#d95f86;--lav:#f5f0fb;--line:#e5dced;--paper:#fff;--muted:#70647f;--soft:#fcf9ff}
@@ -98,20 +101,16 @@ footer{padding:30px 0;color:var(--muted);font-size:13px}
 .footer-links a{text-decoration:none;font-weight:650;color:var(--accent)}
 @media(max-width:900px){nav{gap:12px}.hero-grid{grid-template-columns:1fr;gap:28px}.module-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){.nav{align-items:flex-start;padding:12px 0;flex-direction:column}nav{gap:10px 15px}nav a{font-size:12px}.hero{padding:50px 0}.grid2,.projects,.photo-grid{grid-template-columns:1fr}.skills{grid-template-columns:repeat(2,1fr)}.rhythm{grid-template-columns:repeat(2,1fr)}.bootcamp,.service{align-items:flex-start;flex-direction:column;padding:24px}section{padding:52px 0}}
-.cody-widget{position:fixed;bottom:18px;inset-inline-end:18px;z-index:50;display:none;align-items:flex-end;gap:6px}
-.cody-widget.show{display:flex;animation:codyIn .7s ease both}
-.cody-widget img{width:150px;pointer-events:auto;filter:drop-shadow(0 10px 24px rgba(63,37,93,.28));animation:codyFloat 3.2s ease-in-out infinite}
-.cody-bubble{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 15px;max-width:250px;font-size:13px;line-height:1.55;color:var(--ink);box-shadow:0 12px 30px rgba(63,37,93,.14);pointer-events:auto;animation:bubblePop .6s .9s both}
-.cody-bubble strong{color:var(--pink2)}
-.cody-bubble::after{content:"";position:absolute;bottom:16px;inset-inline-end:-7px;width:13px;height:13px;background:#fff;border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(-45deg)}
-html[dir="rtl"] .cody-bubble::after{transform:rotate(135deg)}
-.cody-close{position:absolute;top:-9px;inset-inline-end:-9px;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--muted);font-size:14px;line-height:1;cursor:pointer;font-family:inherit}
-.cody-close:hover{color:var(--pink2);border-color:var(--pink)}
-@keyframes codyIn{0%{opacity:0;transform:translateY(24px)}100%{opacity:1;transform:translateY(0)}}
-@keyframes codyFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-@keyframes bubblePop{0%{opacity:0;transform:scale(.6) translateY(8px)}70%{transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}
-@media(max-width:650px){.cody-widget img{width:104px}.cody-bubble{max-width:190px;font-size:12px;padding:10px 12px}}
-@media (prefers-reduced-motion: reduce){.cody-widget img{animation:none}.cody-widget.show,.cody-bubble{animation:none}}
+.welcome{display:flex;align-items:center;justify-content:center;gap:12px;max-width:700px;margin:36px auto 0}
+.welcome img{width:118px;flex:0 0 118px;filter:drop-shadow(0 10px 24px rgba(63,37,93,.22))}
+.welcome-bubble{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 16px;font-size:14px;line-height:1.6;color:var(--ink);box-shadow:0 12px 30px rgba(63,37,93,.12);min-height:74px;text-align:start}
+.welcome-bubble strong{color:var(--pink2)}
+.wb-cursor{display:inline-block;width:2px;height:1em;background:var(--pink2);margin-inline-start:2px;vertical-align:-2px;animation:wbBlink 1s steps(1) infinite}
+.welcome-bubble::after{content:"";position:absolute;inset-inline-start:-7px;bottom:18px;width:13px;height:13px;background:#fff;border-inline-start:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+html[dir="rtl"] .welcome-bubble::after{transform:rotate(-45deg)}
+@keyframes wbBlink{50%{opacity:0}}
+@media(max-width:650px){.welcome{gap:8px}.welcome img{width:88px;flex-basis:88px}.welcome-bubble{font-size:13px;padding:11px 13px;min-height:64px}}
+@media (prefers-reduced-motion: reduce){.wb-cursor{animation:none}}
 </style>
 </head>
 <body>
@@ -148,6 +147,10 @@ html[dir="rtl"] .cody-bubble::after{transform:rotate(135deg)}
     </ul>
    </aside>
   </div>
+  <div class="wrap"><div class="welcome" role="status">
+   <img src="images/cody.png" alt="Cody, the academy welcome character" data-alt-en="Cody, the academy welcome character" data-alt-ar="كودي، شخصية الترحيب في الأكاديمية">
+   <div class="welcome-bubble" id="welcomeBubble" data-name-en="Hi, I’m Cody!" data-name-ar="أهلاً! أنا كودي!" data-body-en="Welcome to Cody Girl Academy. I’m here to cheer you on as you learn, practise and build amazing things." data-body-ar="أهلاً بكِ في أكاديمية كودي جيرل. أنا هنا لأشجعكِ وأنتِ تتعلمين وتتدربين وتبنين أشياء مذهلة."><strong id="wbName"></strong><br><span id="wbText"></span><span class="wb-cursor" aria-hidden="true"></span></div>
+  </div></div>
  </div>
 
  <section id="bootcamps">
@@ -166,12 +169,12 @@ html[dir="rtl"] .cody-bubble::after{transform:rotate(135deg)}
 
  <section class="alt" id="python-bootcamp">
   <div class="wrap">
-   <div class="section-head"><span class="kicker" data-en="Upcoming work" data-ar="الأعمال القادمة">Upcoming work</span><h2 class="section-title" data-en="Python Bootcamp" data-ar="معسكر بايثون">Python Bootcamp</h2><p class="sub" data-en="A free, one-week starter bootcamp starting February 2027, and the best first step into Python from Zero. Try our teaching style, build a real project and see if the full course is for you." data-ar="معسكر تأسيسي مجاني مدته أسبوع واحد يبدأ في فبراير ٢٠٢٧، وهو أفضل خطوة أولى نحو دورة «بايثون من الصفر». جرّبي أسلوبنا في التدريس، وابني مشروعاً حقيقياً، واكتشفي إن كانت الدورة الكاملة مناسبة لكِ.">A free, one-week starter bootcamp starting February 2027, and the best first step into Python from Zero. Try our teaching style, build a real project and see if the full course is for you.</p></div>
+   <div class="section-head"><span class="kicker" data-en="Upcoming work" data-ar="الأعمال القادمة">Upcoming work</span><h2 class="section-title" data-en="Python Bootcamp" data-ar="معسكر بايثون">Python Bootcamp</h2><p class="sub" data-en="A free, one-week starter bootcamp starting February 2027, and the best first step into Applied Python &amp; Software Engineering. Try our teaching style, build a real project and see if the full course is for you." data-ar="معسكر تأسيسي مجاني مدته أسبوع واحد يبدأ في فبراير ٢٠٢٧، وهو أفضل خطوة أولى نحو دورة «بايثون التطبيقية وهندسة البرمجيات». جرّبي أسلوبنا في التدريس، وابني مشروعاً حقيقياً، واكتشفي إن كانت الدورة الكاملة مناسبة لكِ.">A free, one-week starter bootcamp starting February 2027, and the best first step into Applied Python &amp; Software Engineering. Try our teaching style, build a real project and see if the full course is for you.</p></div>
    <div class="grid2">
     <div class="panel"><span class="pill" data-en="Bootcamp at a glance" data-ar="لمحة عن المعسكر">Bootcamp at a glance</span><h3 data-en="What you get" data-ar="ماذا ستحصلين عليه">What you get</h3>
      <ul class="detail-list">
       <li data-en="<strong>Format:</strong> 5 live sessions within one week." data-ar="<strong>الصيغة:</strong> ٥ جلسات مباشرة خلال أسبوع واحد."><strong>Format:</strong> 5 live sessions within one week.</li>
-      <li data-en="<strong>Content:</strong> the first two weeks of Python from Zero and its first project." data-ar="<strong>المحتوى:</strong> أول أسبوعين من دورة «بايثون من الصفر» ومشروعها الأول."><strong>Content:</strong> the first two weeks of Python from Zero and its first project.</li>
+      <li data-en="<strong>Content:</strong> the first two weeks of Applied Python &amp; Software Engineering and its first project." data-ar="<strong>المحتوى:</strong> أول أسبوعين من دورة «بايثون التطبيقية وهندسة البرمجيات» ومشروعها الأول."><strong>Content:</strong> the first two weeks of Applied Python &amp; Software Engineering and its first project.</li>
       <li data-en="<strong>Cost:</strong> completely free." data-ar="<strong>التكلفة:</strong> مجاني تماماً."><strong>Cost:</strong> completely free.</li>
       <li data-en="<strong>Experience:</strong> no previous programming experience needed." data-ar="<strong>الخبرة:</strong> لا تحتاج أي خبرة برمجية سابقة."><strong>Experience:</strong> no previous programming experience needed.</li>
       <li data-en="<strong>Final project:</strong> a café order kiosk for Benta Café, a fictional training client, built step by step in class." data-ar="<strong>المشروع الختامي:</strong> كشك طلبات لمقهى «بنتا كافيه»، عميل تدريبي خيالي، يُبنى خطوة بخطوة داخل الحصة."><strong>Final project:</strong> a café order kiosk for Benta Café, a fictional training client, built step by step in class.</li>
@@ -182,7 +185,7 @@ html[dir="rtl"] .cody-bubble::after{transform:rotate(135deg)}
       <li data-en="You are completely new to Python and want a gentle, guided start." data-ar="لا خبرة لكِ في بايثون وتريدين بداية سهلة وموجّهة.">You are completely new to Python and want a gentle, guided start.</li>
       <li data-en="You want to experience the academy’s teaching style before committing to the full course." data-ar="تريدين تجربة أسلوب الأكاديمية في التدريس قبل الالتزام بالدورة الكاملة.">You want to experience the academy’s teaching style before committing to the full course.</li>
       <li data-en="You learn best by building something real, not just watching videos." data-ar="تتعلمين أفضل ببناء شيء حقيقي، لا بمجرد مشاهدة الفيديوهات.">You learn best by building something real, not just watching videos.</li>
-      <li data-en="Finishing the bootcamp gives you a head start when Python from Zero begins." data-ar="إتمام المعسكر يمنحكِ بداية متقدمة عند انطلاق دورة «بايثون من الصفر».">Finishing the bootcamp gives you a head start when Python from Zero begins.</li>
+      <li data-en="Finishing the bootcamp gives you a head start when Applied Python &amp; Software Engineering begins." data-ar="إتمام المعسكر يمنحكِ بداية متقدمة عند انطلاق دورة «بايثون التطبيقية وهندسة البرمجيات».">Finishing the bootcamp gives you a head start when Applied Python &amp; Software Engineering begins.</li>
      </ul>
     </div>
    </div>
@@ -195,7 +198,7 @@ html[dir="rtl"] .cody-bubble::after{transform:rotate(135deg)}
 
  <section id="courses">
   <div class="wrap">
-   <div class="section-head"><span class="kicker" data-en="Academy courses" data-ar="دورات الأكاديمية">Academy courses</span><h2 class="section-title" data-en="Python from Zero" data-ar="بايثون من الصفر">Python from Zero</h2><p class="sub" data-en="A structured, hands-on course designed for complete beginners, taking you from Python foundations to a tested and deployed web app." data-ar="دورة عملية منظمة مصممة للمبتدئات تماماً، تأخذكِ من أساسيات بايثون إلى تطبيق ويب مُختبَر ومنشور.">A structured, hands-on course designed for complete beginners, taking you from Python foundations to a tested and deployed web app.</p></div>
+   <div class="section-head"><span class="kicker" data-en="Academy courses" data-ar="دورات الأكاديمية">Academy courses</span><h2 class="section-title" data-en="Applied Python &amp; Software Engineering" data-ar="بايثون التطبيقية وهندسة البرمجيات">Applied Python &amp; Software Engineering</h2><p class="sub" data-en="A structured, hands-on course designed for complete beginners, taking you from Python foundations to a tested and deployed web app. The course begins in March 2027 and registration is open now." data-ar="دورة عملية منظمة مصممة للمبتدئات تماماً، تأخذكِ من أساسيات بايثون إلى تطبيق ويب مُختبَر ومنشور. تبدأ الدورة في مارس ٢٠٢٧ والتسجيل مفتوح الآن.">A structured, hands-on course designed for complete beginners, taking you from Python foundations to a tested and deployed web app. The course begins in March 2027 and registration is open now.</p></div>
    <div class="grid2">
     <div class="panel"><span class="pill" data-en="Beginner friendly" data-ar="مناسبة للمبتدئات">Beginner friendly</span><h3 data-en="Course at a glance" data-ar="الدورة في لمحة">Course at a glance</h3>
      <ul class="detail-list">
@@ -259,7 +262,7 @@ html[dir="rtl"] .cody-bubble::after{transform:rotate(135deg)}
     </div>
    </div>
    <p class="hero-note" style="margin-top:14px" data-en="Note: the example clients used in the course projects are fictional training simulations." data-ar="ملاحظة: العملاء الأمثلة المستخدمة في مشاريع الدورة محاكيات تدريبية خيالية.">Note: the example clients used in the course projects are fictional training simulations.</p>
-   <div class="actions"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSd7CiNW--Gd-7f9vjSsCI7hgQMpIWd8yoW3heh2DonJ0hvd7g/viewform?usp=header" target="_blank" rel="noopener noreferrer" data-en="Register for Python from Zero ↗" data-ar="سجّلي في بايثون من الصفر ↗">Register for Python from Zero ↗</a><a class="btn light" href="#ask" data-en="Ask a question" data-ar="اطرحي سؤالاً">Ask a question</a></div>
+   <div class="actions"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSd7CiNW--Gd-7f9vjSsCI7hgQMpIWd8yoW3heh2DonJ0hvd7g/viewform?usp=header" target="_blank" rel="noopener noreferrer" data-en="Register for the course ↗" data-ar="سجّلي في الدورة ↗">Register for the course ↗</a><a class="btn light" href="#ask" data-en="Ask a question" data-ar="اطرحي سؤالاً">Ask a question</a></div>
   </div>
  </section>
 
@@ -310,21 +313,6 @@ html[dir="rtl"] .cody-bubble::after{transform:rotate(135deg)}
   </div>
  </div>
 </footer>
-<div class="cody-widget" id="codyWidget" role="status">
- <div class="cody-bubble"><button class="cody-close" id="codyClose" type="button" aria-label="Close welcome message">×</button><span data-en="<strong>Hi, I’m Cody!</strong><br>Welcome to Cody Girl Academy. I’m here to cheer you on as you learn, practise and build amazing things." data-ar="<strong>أهلاً! أنا كودي!</strong><br>أهلاً بكِ في أكاديمية كودي جيرل. أنا هنا لأشجعكِ وأنتِ تتعلمين وتتدربين وتبنين أشياء مذهلة."><strong>Hi, I’m Cody!</strong><br>Welcome to Cody Girl Academy. I’m here to cheer you on as you learn, practise and build amazing things.</span></div>
- <img src="images/cody.png" alt="Cody, the academy welcome character" data-alt-en="Cody, the academy welcome character" data-alt-ar="كودي، شخصية الترحيب في الأكاديمية">
-</div>
-<script>
-(function(){
- var w=document.getElementById("codyWidget"),hidden=null;
- try{hidden=sessionStorage.getItem("cody-hidden");}catch(e){}
- if(!hidden){setTimeout(function(){w.classList.add("show");},900);}
- document.getElementById("codyClose").addEventListener("click",function(){
-  w.classList.remove("show");
-  try{sessionStorage.setItem("cody-hidden","1");}catch(e){}
- });
-})();
-</script>
 <script>
 (function(){
  var T={en:"Cody Girl Academy | Learn by Building",ar:"أكاديمية كودي جيرل | تعلّمي بالبناء"};
@@ -337,12 +325,34 @@ html[dir="rtl"] .cody-bubble::after{transform:rotate(135deg)}
   document.querySelectorAll("[data-en]").forEach(function(el){el.innerHTML=rtl?el.dataset.ar:el.dataset.en;});
   document.querySelectorAll("img[data-alt-en]").forEach(function(im){im.alt=rtl?im.dataset.altAr:im.dataset.altEn;});
   btn.textContent=rtl?"English":"العربية";
+  if(window.__typeMessage){window.__typeMessage(l);}
   try{localStorage.setItem("cga-lang",l);}catch(e){}
  }
  btn.addEventListener("click",function(){setLang(document.documentElement.lang==="ar"?"en":"ar");});
  var saved=null;try{saved=localStorage.getItem("cga-lang");}catch(e){}
  setLang(saved==="ar"?"ar":"en");
  var y=document.getElementById("year");if(y){y.textContent=new Date().getFullYear();}
+})();
+</script>
+<script>
+(function(){
+ var nameEl=document.getElementById("wbName"),txtEl=document.getElementById("wbText"),bubble=document.getElementById("welcomeBubble"),timer=null;
+ var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ function typeMessage(lang){
+  if(timer){clearInterval(timer);timer=null;}
+  var s=lang==="ar"?"Ar":"En";
+  nameEl.textContent=bubble.dataset["name"+s];
+  var body=bubble.dataset["body"+s];
+  if(reduced){txtEl.textContent=body;return;}
+  txtEl.textContent="";
+  var i=0;
+  timer=setInterval(function(){
+   if(i<body.length){txtEl.textContent=body.slice(0,++i);}
+   else{clearInterval(timer);timer=null;}
+  },26);
+ }
+ window.__typeMessage=typeMessage;
+ typeMessage(document.documentElement.lang==="ar"?"ar":"en");
 })();
 </script>
 </body>
