@@ -2,7 +2,7 @@
 
 **A safe & organized coding academy for girls only** — practical bootcamps and beginner-friendly courses that take learners from zero to real, shareable projects.
 
-🌐 Live site: **https://cody-girl-academy.github.io/web-page/**
+🌐 Live site: **https://cody-girl-academy.github.io/**
 
 أكاديمية برمجة للفتيات فقط: معسكرات ودورات عملية تبدأ من الصفر — بايثون وتحليل البيانات — بأسلوب مبسّط ومشاريع حقيقية.
 
